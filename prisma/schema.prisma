@@ -1,0 +1,32 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+
+}
+
+model candidatos {
+  id         Int      @id @default(autoincrement())
+  nombre     String
+  partido    String
+  imagen    String?
+  votos      Int      @default(0)
+} 
+
+
+model historial_votos {
+  id            Int      @id @default(autoincrement())
+  candidato_id  Int
+  fecha         DateTime @default(now())
+  votos_actuales         Int
+  votos_anteriores       Int
+  votos_diferencia       Int
+  porcentaje_cambio       Float
+  porcentaje_total         Float
+  porcentaje_anteriores     Float
+  @@index([candidato_id], name: "idx_candidato_id")
+}
+

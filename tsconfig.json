@@ -1,0 +1,19 @@
+{
+  "compilerOptions": {
+    "outDir": "./dist",
+    "ignoreDeprecations": "6.0",
+    "rootDir": "./src",
+    "baseUrl": "./",
+    "paths": {
+      "@*": ["src/*"]
+    },
+
+    "module": "NodeNext",
+    "target": "ES2022",
+    "sourceMap": true,
+    "skipLibCheck": true,
+    "esModuleInterop": true,
+    "forceConsistentCasingInFileNames": true
+  },
+  "include": ["src/**/*.ts", "src/email/templates/order/**/*.ejs"]
+}
